@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "generated_at": "2026-02-12T10:01:55.607Z",
+  "scenarios": [
+    {
+      "id": "REQ-02",
+      "title": "Password must contain a number",
+      "module": "validation",
+      "function": "validate_password",
+      "rule": "password must include at least one digit",
+      "edge_cases": [
+        "no digit",
+        "digit at start/end"
+      ],
+      "priority": "normal"
+    },
+    {
+      "id": "REQ-03",
+      "title": "Email format must be valid",
+      "module": "validation",
+      "function": "validate_email",
+      "rule": "email must contain \"@\" and a domain part with \".\"",
+      "edge_cases": [
+        "missing \"@\"",
+        "missing domain",
+        "extra spaces"
+      ],
+      "priority": "normal"
+    },
+    {
+      "id": "REQ-04",
+      "title": "Minimum age to register",
+      "module": "validation",
+      "function": "validate_age",
+      "rule": "user must be at least 21 years old",
+      "edge_cases": [
+        "20",
+        "21",
+        "negative age"
+      ],
+      "priority": "normal"
+    },
+    {
+      "id": "REQ-05",
+      "title": "Register rejects existing email",
+      "module": "auth",
+      "function": "register_user",
+      "rule": "cannot register if email already exists",
+      "edge_cases": [],
+      "priority": "critical"
+    },
+    {
+      "id": "REQ-06",
+      "title": "Login succeeds with correct credentials",
+      "module": "auth",
+      "function": "login",
+      "rule": "login returns true if email exists and password matches",
+      "edge_cases": [],
+      "priority": "critical"
+    },
+    {
+      "id": "REQ-07",
+      "title": "Login fails with wrong password",
+      "module": "auth",
+      "function": "login",
+      "rule": "login returns false if email exists but password mismatches",
+      "edge_cases": [],
+      "priority": "critical"
+    }
+  ]
+}
