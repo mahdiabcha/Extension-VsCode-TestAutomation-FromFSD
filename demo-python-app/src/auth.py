@@ -29,7 +29,6 @@ class UserStore:
             return False
         return self.users[email].password == password
 
-    # ✅ AJOUT: méthodes attendues par tests/test_auth.py
     def register_user(self, email: str, password: str, age: int) -> bool:
         if not validate_email(email):
             return False

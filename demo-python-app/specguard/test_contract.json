@@ -1,7 +1,20 @@
 {
   "version": 2,
-  "generated_at": "2026-02-12T10:01:55.607Z",
+  "generated_at": "2026-02-13T15:52:43.353Z",
   "scenarios": [
+    {
+      "id": "REQ-01",
+      "title": "Password minimum length",
+      "module": "validation",
+      "function": "validate_password",
+      "rule": "password must be at least 8 characters",
+      "edge_cases": [
+        "empty string",
+        "exactly 7 chars",
+        "exactly 8 chars"
+      ],
+      "priority": "normal"
+    },
     {
       "id": "REQ-02",
       "title": "Password must contain a number",
@@ -32,22 +45,13 @@
       "title": "Minimum age to register",
       "module": "validation",
       "function": "validate_age",
-      "rule": "user must be at least 21 years old",
+      "rule": "user must be at least 18 years old",
       "edge_cases": [
-        "20",
-        "21",
+        "18",
+        "17",
         "negative age"
       ],
       "priority": "normal"
-    },
-    {
-      "id": "REQ-05",
-      "title": "Register rejects existing email",
-      "module": "auth",
-      "function": "register_user",
-      "rule": "cannot register if email already exists",
-      "edge_cases": [],
-      "priority": "critical"
     },
     {
       "id": "REQ-06",

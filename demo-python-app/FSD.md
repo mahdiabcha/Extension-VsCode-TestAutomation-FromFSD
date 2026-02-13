@@ -1,6 +1,13 @@
 # Feature: Authentication & Validation (Demo)
 
-## Module: validation
+## Module: src.validation
+
+### REQ-01: Password minimum length
+- Rule: password must be at least 8 characters
+- Edge cases:
+  - empty string
+  - exactly 7 chars
+  - exactly 8 chars
 
 ### REQ-02: Password must contain a number
 - Rule: password must include at least one digit
@@ -16,16 +23,14 @@
   - extra spaces
 
 ### REQ-04: Minimum age to register
-- Rule: user must be at least 21 years old
+- Rule: user must be at least 18 years old
 - Edge cases:
-  - 20
-  - 21
+  - 18
+  - 17
   - negative age
 
-## Module: auth
+## Module: src.auth
 
-### REQ-05: Register rejects existing email
-- Rule: cannot register if email already exists
 
 ### REQ-06: Login succeeds with correct credentials
 - Rule: login returns true if email exists and password matches

@@ -20,6 +20,7 @@
     "skipLibCheck": true
   },
   "activationEvents": [
+    "onCommand:specguard.openPanel",
     "onCommand:specguard.generateAndRun",
     "onCommand:specguard.detectDriftAndUpdate",
     "onCommand:specguard.rerunAndRefresh"
@@ -27,7 +28,11 @@
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
+
+      { "command": "specguard.openPanel", "title": "SpecGuard: Open Panel" },
+
       {
+        
         "command": "specguard.generateAndRun",
         "title": "SpecGuard: Generate & Run (Baseline)"
       },
